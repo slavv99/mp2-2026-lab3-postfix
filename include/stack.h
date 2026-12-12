@@ -9,19 +9,19 @@ private:
   size_t capacity; // размер выделенной памяти
   size_t count; // количество элемеетов
 
-void grow()
+void Grow()
 {
-  size_t newcapacity = capacity * 2;
-  T* newdata = new T[newcapacity];
+  size_t newCapacity = capacity * 2;
+  T* newData = new T[newCapacity];
   for(size_t i = 0; i < count; i++)
-    newdata[i] = data[i];
+    newData[i] = data[i];
   delete[] data;
-  data = newdata;
-  capacity = newcapacity;
+  data = newData;
+  capacity = newCapacity;
 }
 
 public:
-  explicit TStack(size_t initialcapacity = 16) : data(0), capacity(initialcapacity), count(0)
+  explicit TStack(size_t initialCapacity = 16) : data(0), capacity(initialCapacity), count(0)
   {
     if (capacity == 0)
       throw std::invalid_argument("stack capacity must be positive");
@@ -37,11 +37,11 @@ public:
   {
     if (this != &other)
     {
-      T* newdata = new T[other.capacity];
+      T* newData = new T[other.capacity];
       for(size_t i = 0; i < other.count; i++)
-        newdata[i] = other.data[i];
+        newData[i] = other.data[i];
       delete[] data;
-      data = newdata;
+      data = newData;
       capacity = other.capacity;
       count = other.count;
     }
@@ -50,12 +50,12 @@ public:
 ~TStack() { delete[] data; }
 
 //вставка элемента
-void push(const T& value)
+void Push(const T& value)
 {
   if (count == capacity)
   {
     T copy = value;
-    grow();
+    Grow();
     data[count++] = copy;
   }
   else
@@ -63,7 +63,7 @@ void push(const T& value)
 }
 
 //извлечение элемента
-T pop()
+T Pop()
 {
   if (IsEmpty())
     throw std::out_of_range("stack is empty");
@@ -71,7 +71,7 @@ T pop()
 }
 
 //просмотр верхнего элемента без удаления
-const T& top() const
+const T& Top() const
 {
   if (IsEmpty())
     throw std::out_of_range("stack is empty");
@@ -80,5 +80,5 @@ const T& top() const
 
   bool IsEmpty() const { return count == 0; }
   size_t Size() const { return count; }
-  void clear() { count = 0; }
+  void Clear() { count = 0; }
 };
