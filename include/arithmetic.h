@@ -38,10 +38,10 @@ std::string infix;
 std::vector<TToken> postfix;
 std::vector<TVariable> variables;
 
-void parse();
-int findvariable(const std::string& name) const;
-static int priority(const TToken& token);
-static bool isfunction(const std::string& name);
+void Parse();
+int FindVariable(const std::string& name) const;
+static int Priority(const TToken& token);
+static bool IsFunction(const std::string& name);
 
 public:
   explicit TPostfix(const std::string& expression);
@@ -49,7 +49,7 @@ public:
   std::string GetPostfix() const;
 
   std::vector<std::string> GetVariableNames() const;
-  void setvariable(const std::string& name, double value);
+  void SetVariable(const std::string& name, double value);
 
-  double calculate() const;
+  double Calculate() const;
 };
