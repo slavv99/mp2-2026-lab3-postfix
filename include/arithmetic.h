@@ -18,7 +18,7 @@ public:
 class TPostfix
 {
 private:
-  enum TType { number, variable, operation, function, bracket };
+  enum TType { NUMBER, VARIABLE, OPERATION, FUNCTION, BRACKET };
   struct TToken
 {
   TType type;
